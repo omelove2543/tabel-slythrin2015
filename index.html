@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slytherin Academy Schedule</title>
+<meta name="theme-color" content="#06170f">
+<style>
+:root{--bg:#04100b;--panel:#071b12;--panel2:#0b2418;--green:#13c66a;--lime:#a8ff50;--gold:#c6a65b;--silver:#b9c6c1;--line:#28553b;--text:#edf6ef;--muted:#a9b9ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#16452a 0,#06170f 42%,#020906 100%);color:var(--text);font:15px/1.5 system-ui,"Noto Sans Thai",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hero{height:clamp(180px,25vw,310px);background:#031009 url('banner.png') center 45%/cover no-repeat;border-bottom:1px solid #2a7548;position:relative}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#00100822,#00100800 55%,#00100822);pointer-events:none}
+.nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:#020a07eF;border-bottom:1px solid #28553b;padding:9px 12px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav button,.btn{border:1px solid #286342;color:#eaffef;background:linear-gradient(#123a25,#071b12);border-radius:10px;padding:9px 14px}
+.nav button.active,.btn.primary{background:linear-gradient(135deg,#138a48,#07512d);border-color:#42ed87;box-shadow:0 0 15px #0acb6540}
+.nav button:hover,.btn:hover{filter:brightness(1.2)}
+.wrap{max-width:1500px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:205px minmax(0,1fr) 285px;gap:14px}
+.panel{background:linear-gradient(145deg,#0b2117ed,#04100df2);border:1px solid #2b6041;border-radius:18px;box-shadow:0 8px 25px #0008,inset 0 0 22px #0b3a2025;padding:15px}
+h1,h2,h3,p{margin-top:0}h2{font-size:20px;margin-bottom:12px}h3{font-size:16px;margin-bottom:8px}
+.brand{text-align:center;padding:18px 8px}.brand .sigil{font-size:38px;color:var(--gold);text-shadow:0 0 15px #18b95d}.brand strong{display:block;font:24px Georgia;color:#fff}
+.years{display:grid;gap:5px}.years button{background:transparent;color:var(--text);border:1px solid transparent;border-radius:9px;text-align:left;padding:9px}.years button.active{background:#0d4b2b;border-color:#28c76d}
+.side-actions{display:grid;gap:7px;margin-top:12px}.side-actions button{background:#07170f;border:1px solid #294e38;color:var(--text);padding:9px;border-radius:9px;text-align:left}
+main{min-width:0}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar select,.toolbar input,.field input,.field select,.field textarea{background:#04130c;color:#effff3;border:1px solid #37664a;border-radius:9px;padding:9px;width:100%}
+.toolbar select{width:auto;min-width:140px}.toolbar .spacer{flex:1}
+.schedule-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}.schedule-scroll{overflow:auto;border:1px solid #345d43;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px;background:#04120c}th,td{border:1px solid #345440;padding:8px;text-align:center;vertical-align:top}th{background:#102a1b;color:#e9f6eb;position:sticky;top:0}td.time{white-space:nowrap;color:#d6e5d9;font-weight:650;background:#0a1e13}
+.lesson{background:linear-gradient(145deg,#123b25,#0b2418);border:1px solid #348e57;border-radius:9px;padding:7px 5px;min-height:58px;text-align:left;font-size:13px;cursor:pointer}.lesson:hover{border-color:#a8ff50}.lesson b{display:block;color:#effff3}.lesson small{color:#c2d9c8;display:block}
+.empty{color:#526b5b}.cards{display:grid;gap:10px}.activity{border:1px solid #3b6749;border-radius:12px;padding:12px;background:#071b12}.activity small{color:var(--muted)}
+.grid-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.stat{display:flex;justify-content:space-around;text-align:center}.stat strong{font-size:25px;color:#6ff09b;display:block}
+.rightcol{display:grid;align-content:start;gap:12px}.muted{color:var(--muted)}.banner-mini{background:linear-gradient(135deg,#0c3821,#06140d);border:1px solid #326344;border-radius:12px;padding:15px}
+footer{text-align:center;color:#829b89;padding:22px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal.show{display:flex}.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:#071b12;border:1px solid #4b9360;border-radius:16px;padding:18px;box-shadow:0 15px 55px #000}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:#c9ddce;margin-bottom:5px;font-size:13px}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.hidden{display:none!important}.guide li{margin:8px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0c6335;border:1px solid #6aff9c;padding:10px 18px;border-radius:10px;display:none;z-index:30}
+@media(max-width:1050px){.wrap{grid-template-columns:180px minmax(0,1fr)}.rightcol{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.wrap{display:flex;flex-direction:column;padding:0 10px}.brand{display:none}.years{grid-template-columns:repeat(4,1fr)}.years button{text-align:center;padding:7px 3px;font-size:13px}.side-actions{grid-template-columns:repeat(3,1fr)}.side-actions button{text-align:center;font-size:12px}.rightcol,.grid-bottom{grid-template-columns:1fr}.hero{height:170px}.panel{padding:12px}.nav button{padding:7px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="hero" role="img" aria-label="Slytherin Academy banner"></header>
+<nav class="nav">
+<button class="active" data-tab="home">⌂ หน้าหลัก</button><button data-tab="schedule">▦ ตารางเรียน</button><button data-tab="activities">✦ กิจกรรม</button><button data-tab="map">♧ แผนที่ห้องเรียน ↗</button><button data-tab="guide">▤ คู่มือการใช้งาน</button><button data-tab="settings">⚙ จัดการข้อมูล</button>
+</nav>
+<div class="wrap">
+<aside>
+<section class="panel">
+<div class="brand"><div class="sigil">♜</div><strong>Slytherin</strong><span class="muted">Academy Portal</span></div>
+<h3>เลือกชั้นปี</h3><div class="years" id="years"></div>
+<div class="side-actions"><button id="addLessonSide">＋ เพิ่มรายวิชา</button><button data-tab="activities">✦ กิจกรรม</button><button data-tab="guide">▤ คู่มือ</button></div>
+</section>
+</aside>
+<main>
+<section class="panel" id="homeView">
+<div class="schedule-head"><div><h2>▦ ตารางเรียนรายสัปดาห์</h2><div class="muted" id="yearCaption">ชั้นปีที่ 1</div></div><div class="toolbar"><select id="yearSelect"></select><select id="viewMode"><option value="one">แสดงชั้นปีที่เลือก</option><option value="all">แสดงทุกชั้นปี</option></select><button class="btn primary" id="addLesson">＋ เพิ่มรายการ</button><button class="btn" id="export">⇩ Export PNG</button></div></div>
+<div class="toolbar"><button class="btn" id="prevWeek">‹ สัปดาห์ก่อน</button><span id="weekLabel" class="muted">ตารางประจำสัปดาห์</span><button class="btn" id="nextWeek">สัปดาห์ถัดไป ›</button></div>
+<div id="scheduleCapture" class="schedule-scroll"><table id="scheduleTable"></table></div>
+<div class="grid-bottom">
+<div class="panel"><h3>▥ ภาพรวมตารางเรียน</h3><div class="stat"><div><strong id="lessonCount">0</strong>รายวิชา/รายการ</div><div><strong>7</strong>ชั้นปี</div><div><strong id="activityCount">0</strong>กิจกรรม</div></div></div>
+<div class="panel"><h3>♧ คู่มือการใช้งาน</h3><p class="muted">เพิ่ม แก้ไข และจัดการตารางเรียนได้จากปุ่ม “เพิ่มรายการ” ข้อมูลจะถูกบันทึกลงฐานข้อมูลออนไลน์และซิงก์ให้ผู้ใช้ทุกคน</p><button class="btn" data-tab="guide">อ่านคู่มือ →</button></div>
+</div>
+</section>
+<section class="panel hidden" id="activitiesView"><div class="schedule-head"><h2>✦ กิจกรรมบ้านสลิธีริน</h2><button class="btn primary" id="addActivity">＋ เพิ่มกิจกรรม</button></div><div class="cards" id="activityList"></div></section>
+<section class="panel hidden" id="mapView"><h2>♧ แผนที่ห้องเรียน</h2><p class="muted">เปิดแผนที่ Hogwarts เพื่อค้นหาตำแหน่งห้องเรียนและสถานที่ต่าง ๆ</p><a class="btn primary" href="https://dannyfawley.github.io/hogworlds/" target="_blank" rel="noopener">เปิดแผนที่ห้องเรียน ↗</a><div style="margin-top:15px;aspect-ratio:16/9;border:1px solid #315b40;border-radius:12px;overflow:hidden"><iframe title="Hogwarts Map" src="https://dannyfawley.github.io/hogworlds/" style="width:100%;height:100%;border:0" loading="lazy"></iframe></div></section>
+<section class="panel hidden" id="guideView"><h2>▤ คู่มือการใช้งาน</h2><ol class="guide"><li>เลือกชั้นปี 1–7 จากแถบด้านซ้ายหรือเมนูเลือกชั้นปี</li><li>กด <b>เพิ่มรายการ</b> เพื่อเพิ่มรายวิชา กิจกรรมการเรียน หรือกิจกรรมพิเศษ</li><li>กรอกวัน เวลาเริ่ม–สิ้นสุด (ระบบใช้เวลา 24 ชั่วโมง) ผู้สอน และห้องเรียน</li><li>ชื่อวิชา ผู้สอน และสถานที่ที่เคยบันทึกไว้ จะปรากฏให้เลือกใช้ซ้ำได้</li><li>กดรายการบนตารางเพื่อแก้ไขหรือลบรายการนั้น</li><li>เลือก “แสดงทุกชั้นปี” เพื่อดูภาพรวม และกด Export PNG เพื่อบันทึกภาพตาราง</li><li>ข้อมูลบันทึกลงฐานข้อมูลออนไลน์ร่วมกัน ทุกคนที่เปิดเว็บไซต์จะเห็นข้อมูลเดียวกัน</li></ol><p class="muted">หมายเหตุ: เว็บไซต์นี้ใช้ Supabase เป็นฐานข้อมูลกลาง ต้องตั้งค่า config.js และเปิด Realtime สำหรับตาราง lessons และ activities ก่อนใช้งาน</p></section>
+<section class="panel hidden" id="settingsView"><h2>⚙ จัดการข้อมูล</h2><p>สำรองหรือย้ายข้อมูลตารางเรียนระหว่างเครื่องด้วยไฟล์ JSON</p><div class="toolbar"><button class="btn primary" id="backup">⇩ ดาวน์โหลดข้อมูลสำรอง</button><label class="btn">⇧ นำเข้าข้อมูล JSON<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn" id="clearData">ล้างข้อมูลทั้งหมด</button></div><hr style="border-color:#294b36"><h3>คลังข้อมูลที่บันทึกไว้</h3><p class="muted" id="librarySummary"></p></section>
+</main>
+<aside class="rightcol">
+<section class="panel"><h2>⭐ กิจกรรมเด่น</h2><div id="featured" class="cards"></div></section>
+<section class="panel"><h2>♧ แผนที่ห้องเรียน</h2><div class="banner-mini"><p>ค้นหาห้องเรียนและสถานที่ภายใน Hogwarts</p><a href="https://dannyfawley.github.io/hogworlds/" target="_blank" class="btn primary">เปิดแผนที่ ↗</a></div></section>
+<section class="panel"><h2>✧ Slytherin Academy</h2><p class="muted">Ambition · Pride · Cunning</p><p><i>“Discipline today, Power tomorrow.”</i></p><small class="muted">by Alaric Nightshde<br>ที่ปรึกษาสภาฝ่ายการเรียนบ้านสลิธีริน</small></section>
+</aside>
+</div>
+<footer>SLYTHERIN ACADEMY SCHEDULE · AMBITION · PRIDE · CUNNING</footer>
+
+<div class="modal" id="lessonModal"><div class="dialog"><h2 id="lessonModalTitle">เพิ่มรายการตารางเรียน</h2><form id="lessonForm"><div class="formgrid">
+<div class="field"><label>ชั้นปี</label><select id="fYear"></select></div>
+<div class="field"><label>วัน</label><select id="fDay"><option>จันทร์</option><option>อังคาร</option><option>พุธ</option><option>พฤหัสบดี</option><option>ศุกร์</option><option>เสาร์</option><option>อาทิตย์</option></select></div>
+<div class="field full"><label>รายวิชา / กิจกรรม</label><input id="fSubject" list="subjectOptions" placeholder="พิมพ์ชื่อวิชา หรือเลือกชื่อเดิม" required><datalist id="subjectOptions"></datalist></div>
+<div class="field"><label>เวลาเริ่ม (24 ชม.)</label><input id="fStart" type="time" value="08:00" required></div>
+<div class="field"><label>เวลาสิ้นสุด (24 ชม.)</label><input id="fEnd" type="time" value="10:00" required></div>
+<div class="field"><label>อาจารย์ผู้สอน</label><input id="fTeacher" list="teacherOptions" placeholder="ชื่ออาจารย์"><datalist id="teacherOptions"></datalist></div>
+<div class="field"><label>สถานที่ / ห้องเรียน</label><input id="fRoom" list="roomOptions" placeholder="เช่น ห้อง B-101"><datalist id="roomOptions"></datalist></div>
+<div class="field full"><label>หมายเหตุ (ไม่บังคับ)</label><input id="fNote" placeholder="รายละเอียดเพิ่มเติม"></div>
+</div><div class="actions"><button type="button" class="btn" id="cancelLesson">ยกเลิก</button><button type="button" class="btn" id="deleteLesson" style="display:none">ลบรายการ</button><button class="btn primary" type="submit">บันทึก</button></div></form></div></div>
+<div class="modal" id="activityModal"><div class="dialog"><h2>เพิ่มกิจกรรม</h2><form id="activityForm"><div class="formgrid">
+<div class="field full"><label>ชื่อกิจกรรม</label><input id="aName" required></div><div class="field"><label>วันที่</label><input id="aDate" type="date"></div><div class="field"><label>เวลา</label><input id="aTime" type="time"></div><div class="field"><label>สถานที่</label><input id="aPlace"></div><div class="field"><label>ผู้รับผิดชอบ</label><input id="aOwner"></div><div class="field full"><label>รายละเอียด</label><textarea id="aDetail" rows="3"></textarea></div></div><div class="actions"><button type="button" class="btn" id="cancelActivity">ยกเลิก</button><button class="btn primary">บันทึกกิจกรรม</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+
+const DAYS=['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','อาทิตย์'];
+const $=id=>document.getElementById(id);
+const blank={lessons:[],activities:[],subjects:[],teachers:[],rooms:[]};
+let db={...blank}, selectedYear=1, editingId=null, weekOffset=0, sb=null, realtimeChannel=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function id(){return (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2))}
+function toast(message,isError=false){
+ const el=$('toast');el.textContent=message;el.style.display='block';
+ el.style.background=isError?'#7b2525':'#0c6335';
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3000);
+}
+function connection(message,isError=false){
+ let el=$('cloudStatus');
+ if(!el){
+  el=document.createElement('div');el.id='cloudStatus';
+  el.style.cssText='position:fixed;right:12px;bottom:12px;z-index:25;padding:8px 12px;border:1px solid #4b9360;border-radius:10px;background:#071b12;color:#eaffef;font-size:12px;max-width:85vw';
+  document.body.append(el);
+ }
+ el.textContent=message;el.style.borderColor=isError?'#e66':'#4b9360';
+}
+function deriveLibraries(){
+ db.subjects=[...new Set(db.lessons.map(x=>x.subject).filter(Boolean))];
+ db.teachers=[...new Set(db.lessons.map(x=>x.teacher).filter(Boolean))];
+ db.rooms=[...new Set(db.lessons.map(x=>x.room).filter(Boolean))];
+}
+async function loadRemote(showStatus=true){
+ if(!sb)return;
+ if(showStatus)connection('กำลังซิงก์ข้อมูลจากฐานข้อมูล…');
+ const [lr,ar]=await Promise.all([
+  sb.from('lessons').select('*').order('start',{ascending:true}),
+  sb.from('activities').select('*').order('created_at',{ascending:true})
+ ]);
+ if(lr.error||ar.error){
+  const err=lr.error||ar.error;
+  connection('โหลดข้อมูลไม่สำเร็จ: '+err.message,true);
+  console.error('Supabase load error:',err);
+  return false;
+ }
+ db.lessons=lr.data||[];db.activities=ar.data||[];deriveLibraries();render();
+ if(showStatus)connection('เชื่อมต่อฐานข้อมูลกลางแล้ว · ข้อมูลซิงก์ร่วมกัน');
+ return true;
+}
+function fillSelects(){
+ $('years').innerHTML='';$('yearSelect').innerHTML='';$('fYear').innerHTML='';
+ for(let y=1;y<=7;y++){
+  let b=document.createElement('button');b.textContent='♧  ชั้นปี '+y;b.className=y===selectedYear?'active':'';
+  b.onclick=()=>{selectedYear=y;$('yearSelect').value=y;render()};$('years').append(b);
+  for(let el of [$('yearSelect'),$('fYear')]){let o=document.createElement('option');o.value=y;o.textContent='ชั้นปีที่ '+y;el.append(o)}
+ }
+ $('yearSelect').value=selectedYear;$('fYear').value=selectedYear;
+}
+function weekDate(){let d=new Date();d.setDate(d.getDate()+weekOffset*7);return d}
+function render(){
+ fillSelects();let all=$('viewMode').value==='all';
+ $('yearCaption').textContent=all?'ทุกชั้นปี':'ชั้นปีที่ '+selectedYear;
+ let lessons=db.lessons.filter(x=>all||+x.year===selectedYear);
+ $('lessonCount').textContent=lessons.length;$('activityCount').textContent=db.activities.length;
+ let start=weekDate();$('weekLabel').textContent='ตารางประจำสัปดาห์ · '+start.toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+ let times=[...new Set(lessons.flatMap(x=>[x.start,x.end]))].sort();
+ if(!times.length)times=['08:00','10:00','13:00','15:00','17:00'];
+ let slots=[];for(let i=0;i<times.length-1;i++)slots.push([times[i],times[i+1]]);
+ if(!slots.length)slots=[[times[0],'']];
+ let head='<tr><th>เวลา</th>'+DAYS.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
+ let rows=slots.map(([a,b])=>'<tr><td class="time">'+a+(b?' – '+b:'')+'</td>'+
+  DAYS.map(day=>{let found=lessons.filter(x=>x.day===day&&x.start===a);
+   return '<td>'+found.map(x=>`<div class="lesson" data-id="${esc(x.id)}"><b>${esc(x.subject)}</b><small>${esc(x.teacher||'ไม่ระบุผู้สอน')}</small><small>ห้อง ${esc(x.room||'-')} · ปี ${esc(x.year)}</small></div>`).join('')+(found.length?'':'<span class="empty">—</span>')+'</td>'
+  }).join('')+'</tr>').join('');
+ $('scheduleTable').innerHTML=head+rows;
+ $('scheduleTable').querySelectorAll('.lesson').forEach(el=>el.onclick=()=>openLesson(el.dataset.id));
+ $('activityList').innerHTML=db.activities.length?db.activities.map(a=>`<article class="activity"><b>✦ ${esc(a.name)}</b><p>${esc(a.detail||'')}</p><small>${esc(a.date||'ไม่ระบุวันที่')} ${esc(a.time||'')} · ${esc(a.place||'ไม่ระบุสถานที่')}</small><div class="actions"><button class="btn" onclick="removeActivity('${esc(a.id)}')">ลบกิจกรรม</button></div></article>`).join(''):'<p class="muted">ยังไม่มีกิจกรรม กด “เพิ่มกิจกรรม” เพื่อเริ่มต้น</p>';
+ $('featured').innerHTML=db.activities.slice(0,3).map(a=>`<div class="activity"><b>✦ ${esc(a.name)}</b><small>${esc(a.date||'')}</small></div>`).join('')||'<p class="muted">ยังไม่มีกิจกรรมที่ประกาศ</p>';
+ $('librarySummary').textContent=`รายวิชา ${db.subjects.length} รายการ · อาจารย์ ${db.teachers.length} คน · สถานที่ ${db.rooms.length} แห่ง · ตารางเรียน ${db.lessons.length} รายการ · กิจกรรม ${db.activities.length} รายการ`;
+}
+function options(){
+ for(let [key,list] of [['subjectOptions',db.subjects],['teacherOptions',db.teachers],['roomOptions',db.rooms]])
+  $(key).innerHTML=list.map(v=>`<option value="${esc(v)}">`).join('');
+}
+function openLesson(key){
+ editingId=key||null;let x=db.lessons.find(l=>String(l.id)===String(key));
+ $('lessonModalTitle').textContent=x?'แก้ไขรายการ':'เพิ่มรายการตารางเรียน';
+ $('deleteLesson').style.display=x?'inline-block':'none';
+ $('fYear').value=x?.year||selectedYear;$('fDay').value=x?.day||'จันทร์';
+ $('fSubject').value=x?.subject||'';$('fStart').value=x?.start||'08:00';$('fEnd').value=x?.end||'10:00';
+ $('fTeacher').value=x?.teacher||'';$('fRoom').value=x?.room||'';$('fNote').value=x?.note||'';
+ options();$('lessonModal').classList.add('show');
+}
+function close(key){$(key).classList.remove('show')}
+async function saveLesson(e){
+ e.preventDefault();
+ let start=$('fStart').value,end=$('fEnd').value;
+ if(end<=start){alert('เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม');return}
+ const x={id:editingId||id(),year:+$('fYear').value,day:$('fDay').value,
+  subject:$('fSubject').value.trim(),start,end,teacher:$('fTeacher').value.trim(),
+  room:$('fRoom').value.trim(),note:$('fNote').value.trim()};
+ if(!x.subject)return;
+ connection('กำลังบันทึกวิชาลงฐานข้อมูลกลาง…');
+ const {error}=await sb.from('lessons').upsert(x,{onConflict:'id'});
+ if(error){connection('บันทึกไม่สำเร็จ: '+error.message,true);alert('บันทึกไม่สำเร็จ: '+error.message);return}
+ selectedYear=x.year;close('lessonModal');await loadRemote(false);toast('บันทึกแล้ว ทุกคนจะเห็นข้อมูลเดียวกัน');
+}
+async function deleteLesson(){
+ if(!confirm('ต้องการลบรายการนี้หรือไม่?'))return;
+ const {error}=await sb.from('lessons').delete().eq('id',editingId);
+ if(error){toast('ลบไม่สำเร็จ: '+error.message,true);return}
+ close('lessonModal');await loadRemote(false);toast('ลบรายการเรียบร้อย');
+}
+async function saveActivity(e){
+ e.preventDefault();
+ const a={id:id(),name:$('aName').value.trim(),date:$('aDate').value,time:$('aTime').value,
+  place:$('aPlace').value.trim(),owner:$('aOwner').value.trim(),detail:$('aDetail').value.trim()};
+ const {error}=await sb.from('activities').insert(a);
+ if(error){toast('บันทึกกิจกรรมไม่สำเร็จ: '+error.message,true);return}
+ close('activityModal');$('activityForm').reset();await loadRemote(false);toast('บันทึกกิจกรรมแล้ว ทุกคนจะเห็นข้อมูล');
+}
+window.removeActivity=async key=>{
+ if(!confirm('ลบกิจกรรมนี้หรือไม่?'))return;
+ const {error}=await sb.from('activities').delete().eq('id',key);
+ if(error){toast('ลบกิจกรรมไม่สำเร็จ: '+error.message,true);return}
+ await loadRemote(false);toast('ลบกิจกรรมเรียบร้อย');
+};
+$('lessonForm').onsubmit=saveLesson;
+$('deleteLesson').onclick=deleteLesson;
+$('addLesson').onclick=$('addLessonSide').onclick=()=>openLesson();
+$('cancelLesson').onclick=()=>close('lessonModal');
+$('addActivity').onclick=()=>{$('activityForm').reset();$('activityModal').classList.add('show')};
+$('cancelActivity').onclick=()=>close('activityModal');
+$('activityForm').onsubmit=saveActivity;
+$('yearSelect').onchange=e=>{selectedYear=+e.target.value;render()};
+$('viewMode').onchange=render;
+$('prevWeek').onclick=()=>{weekOffset--;render()};
+$('nextWeek').onclick=()=>{weekOffset++;render()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.nav button').forEach(n=>n.classList.toggle('active',n===b));
+ ['home','schedule'].includes(b.dataset.tab)?show('homeView'):show(b.dataset.tab+'View');
+});
+function show(key){['homeView','activitiesView','mapView','guideView','settingsView'].forEach(v=>$(v).classList.toggle('hidden',v!==key))}
+document.querySelectorAll('.side-actions [data-tab]').forEach(b=>b.onclick=()=>document.querySelector(`.nav [data-tab="${b.dataset.tab}"]`)?.click());
+$('export').onclick=async()=>{
+ if(!window.html2canvas){alert('เชื่อมต่ออินเทอร์เน็ตเพื่อใช้ Export PNG');return}
+ let canvas=await html2canvas($('scheduleCapture'),{backgroundColor:'#04120c',scale:2});
+ let a=document.createElement('a');a.download='Slytherin-Schedule-Year-'+selectedYear+'.png';a.href=canvas.toDataURL('image/png');a.click();
+};
+$('backup').onclick=()=>{
+ const blob=new Blob([JSON.stringify({lessons:db.lessons,activities:db.activities},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='slytherin-academy-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('restore').onchange=async e=>{
+ try{
+  const data=JSON.parse(await e.target.files[0].text());
+  if(!Array.isArray(data.lessons)||!Array.isArray(data.activities))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');
+  const [l,a]=await Promise.all([
+   sb.from('lessons').upsert(data.lessons,{onConflict:'id'}),
+   sb.from('activities').upsert(data.activities,{onConflict:'id'})
+  ]);
+  if(l.error||a.error)throw (l.error||a.error);
+  await loadRemote();toast('นำเข้าข้อมูลขึ้นฐานข้อมูลออนไลน์แล้ว');
+ }catch(err){alert('นำเข้าไม่สำเร็จ: '+err.message)}
+ e.target.value='';
+};
+$('clearData').onclick=async()=>{
+ if(!confirm('ยืนยันลบข้อมูลทั้งหมดจากฐานข้อมูลออนไลน์? การลบนี้มีผลกับผู้ใช้ทุกคน'))return;
+ const [l,a]=await Promise.all([sb.from('lessons').delete().neq('id',''),sb.from('activities').delete().neq('id','')]);
+ if(l.error||a.error){toast('ล้างข้อมูลไม่สำเร็จ: '+(l.error||a.error).message,true);return}
+ await loadRemote();toast('ล้างข้อมูลออนไลน์เรียบร้อย');
+};
+function startRealtime(){
+ if(realtimeChannel)sb.removeChannel(realtimeChannel);
+ realtimeChannel=sb.channel('slytherin-academy-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'lessons'},()=>loadRemote(false))
+  .on('postgres_changes',{event:'*',schema:'public',table:'activities'},()=>loadRemote(false))
+  .subscribe(status=>{
+   if(status==='SUBSCRIBED')connection('ออนไลน์ · กำลังรับข้อมูลเรียลไทม์');
+   else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')connection('Realtime ขัดข้อง · กำลังพยายามเชื่อมต่อใหม่',true);
+  });
+}
+function init(){
+ fillSelects();render();
+ if(!window.supabase||!window.APP_CONFIG?.url||!window.APP_CONFIG?.key){
+  connection('ยังไม่ได้ตั้งค่า config.js — กรุณาใส่ Supabase URL และ anon key',true);return;
+ }
+ sb=window.supabase.createClient(APP_CONFIG.url,APP_CONFIG.key,{
+  realtime:{params:{eventsPerSecond:10}}
+ });
+ loadRemote().then(startRealtime);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRemote(false)});
+ window.addEventListener('online',()=>loadRemote(false));
+ // Realtime เป็นตัวหลัก; polling เป็นตัวสำรองเมื่อเบราว์เซอร์หลุดการเชื่อมต่อ
+ setInterval(()=>{if(document.visibilityState==='visible')loadRemote(false)},45000);
+}
+init();
+
+</script>
+</body></html>
